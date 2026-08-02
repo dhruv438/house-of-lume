@@ -1,0 +1,28 @@
+House of Lume - Official Deployment Plan
+
+Phase 1: Pre-Flight Checklist
+Before we upload the code, we need to make sure all external services are ready.
+- Payment Gateway: Switch your Stripe (or Razorpay) account from "Test Mode" to "Live Mode" and generate your live secret keys.
+- Emails: Set up your official email (e.g., support@houseoflume.in) so automated order receipts come from a professional address.
+- Code Freeze: Ensure all your test products and test orders are deleted from the Supabase database. Upload your real product images, prices, and inventory counts.
+
+Phase 2: Uploading the Code
+- Push to GitHub: Upload the final version of this codebase to a private GitHub repository.
+- Connect Vercel: Create a Vercel account, import your GitHub repository, and let Vercel handle the heavy lifting.
+- Environment Variables: In Vercel, securely paste your Live Supabase URL, your Supabase Keys, and your Live Payment Gateway keys (these replace the local .env.local file we've been using).
+
+Phase 3: GoDaddy Domain Connection
+- Purchase Domain: Buy houseoflume.in (or similar) on GoDaddy.
+- Point to Vercel: Vercel will give you a short DNS record. Log into GoDaddy, open the DNS settings, and paste that record in. Vercel will automatically generate a secure SSL certificate (the padlock icon HTTPS) for free!
+
+Phase 4: The Live Test (Crucial)
+Once the website is live on your domain, do not announce it yet! You must perform a "Live Run".
+- Create a real customer account on your live website.
+- Add a product to the cart.
+- Go through the checkout and use a real credit card to buy the product (you can price a secret test product at 1 INR).
+- Verify that the payment successfully processes, the order appears in your Admin Dashboard, and you receive an email receipt.
+
+Phase 5: Launch!
+- Once the live test passes, delete your test order.
+- Update your Instagram bio with the new link.
+- You are now officially open for business! 🚀
